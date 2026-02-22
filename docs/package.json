@@ -4,17 +4,26 @@
 	"version": "0.0.0",
 	"type": "module",
 	"scripts": {
+		"format": "biome format --write",
 		"dev": "vocs dev",
+		"dev:api": "wrangler dev",
 		"build": "vocs build && bun inject-og-tags.ts",
-		"deploy": "bun run build && sequoia inject && bunx wrangler pages deploy docs/dist",
+		"deploy": "bun run build && sequoia inject && wrangler deploy",
 		"preview": "vocs preview"
 	},
 	"dependencies": {
+		"@atproto/api": "latest",
+		"@atproto/oauth-client": "latest",
+		"@atproto/jwk-jose": "latest",
+		"@atproto-labs/handle-resolver": "latest",
+		"hono": "latest",
 		"react": "latest",
 		"react-dom": "latest",
 		"vocs": "latest"
 	},
 	"devDependencies": {
+		"@biomejs/biome": "^2.3.13",
+		"@cloudflare/workers-types": "latest",
 		"@types/react": "latest",
 		"typescript": "latest"
 	}
